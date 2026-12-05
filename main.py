@@ -1,4 +1,4 @@
-import json,re
+import json,re,os
 from pathlib import Path
 
 def words(s):
@@ -26,5 +26,5 @@ def answer(d):
   else:
    memory.append(n)
  return {'reply':reply.strip(),'remember':memory}
-for p in Path('/input').glob('*.in'):
- Path('/output',p.stem+'.out').write_text(json.dumps(answer(json.loads(p.read_text())),ensure_ascii=False)+'\n')
+for p in Path(os.getenv('MAKEFUN_INPUT_DIR','/input')).glob('*.in'):
+ Path(os.getenv('MAKEFUN_OUTPUT_DIR','/output'),p.stem+'.out').write_text(json.dumps(answer(json.loads(p.read_text())),ensure_ascii=False)+'\n')
